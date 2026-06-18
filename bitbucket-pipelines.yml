@@ -1,0 +1,16 @@
+image: cypress/browsers:node-22.15.0-chrome-136-ff-137-edge-136
+pipelines:
+  default:
+    - step:
+        name: Smoke tests
+        caches:
+          - node
+        script:
+          - npm ci
+          - npx cypress run --browser chrome
+        artifacts:
+          - cypress/screenshots/**
+          - cypress/videos/**
+definitions:
+  caches:
+    node: node_modules
